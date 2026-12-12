@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001030-76A9-MinimumLargestEntryOfFiveByFiveOrthogonalMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $u(5)=\\frac{6}{11}$? Steininger and Yurkevich conjecture this equality and give the following candidate minimizer.\n\n$$\nM_\\ast=\\frac{1}{11}\\begin{pmatrix}\n2 & -6 & 6 & 3 & 6\\\\\n6 & 2 & -6 & 6 & 3\\\\\n3 & 6 & 2 & -6 & 6\\\\\n6 & 3 & 6 & 2 & -6\\\\\n-6 & 6 & 3 & 6 & 2\n\\end{pmatrix}.\n$$",
+          "title": "The smallest possible largest absolute entry of a real orthogonal matrix of order five",
+          "value": "Determines how small the largest entry in absolute value can be over all real orthogonal matrices of order five."
+        },
+        "zh": {
+          "statement": "是否有 $u(5)=\\frac{6}{11}$？Steininger 和 Yurkevich 猜想该等式成立，并给出如下候选极小矩阵。\n\n$$\nM_\\ast=\\frac{1}{11}\\begin{pmatrix}\n2 & -6 & 6 & 3 & 6\\\\\n6 & 2 & -6 & 6 & 3\\\\\n3 & 6 & 2 & -6 & 6\\\\\n6 & 3 & 6 & 2 & -6\\\\\n-6 & 6 & 3 & 6 & 2\n\\end{pmatrix}.\n$$",
+          "title": "五阶实正交矩阵中元素绝对值最大值的最小值",
+          "value": "确定在全体五阶实正交矩阵上，矩阵元素的最大绝对值最小能达到多少。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jakob Steininger",
+          "Sergey Yurkevich"
+        ],
+        "locator": "Section three, printed page seven, in the Hadamard matrix paragraph. The conjecture for matrices of order five follows the example for order three.",
+        "path": "README.md",
+        "prior_credit": "Jakob Steininger and Sergey Yurkevich posed this conjecture and gave the candidate minimizer.",
+        "revision": "d48ca14d0eaf3edd3a13e9daca8805b947aa8fc8",
+        "sha256": "e228a3f1657c8ab556949547034ee6c4a1a8d2abc097c5128e0f29900a2f2968"
+      },
+      "state": "preparing",
+      "target_digest": "074c01abd25de2d90d5527c8f7752460825e9d97c13366281f422a973df5477a"
+    }
+  }
 }
