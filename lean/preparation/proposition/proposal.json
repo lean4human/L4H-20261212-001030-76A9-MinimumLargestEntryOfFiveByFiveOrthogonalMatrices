@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $O(n)=\\{M\\in\\mathbb{R}^{n\\times n}:MM^{\\mathsf T}=I_n\\}$ be the full real orthogonal group.",
+      "id": "orthogonal-domain",
+      "lean_fragment": "∃ M : Matrix (Fin 5) (Fin 5) ℝ,\n      M * M.transpose = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m(M)=\\max_{1\\le i,j\\le n}|M_{ij}|$ and $u(n)=\\min_{M\\in O(n)}m(M)$.",
+      "id": "largest-entry",
+      "lean_fragment": "IsGreatest (Set.range (fun ij : Fin 5 × Fin 5 => |M ij.1 ij.2|)) value",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $u(5)=\\frac{6}{11}$? Steininger and Yurkevich conjecture this equality and give the following candidate minimizer.\n\n$$\nM_\\ast=\\frac{1}{11}\\begin{pmatrix}\n2 & -6 & 6 & 3 & 6\\\\\n6 & 2 & -6 & 6 & 3\\\\\n3 & 6 & 2 & -6 & 6\\\\\n6 & 3 & 6 & 2 & -6\\\\\n-6 & 6 & 3 & 6 & 2\n\\end{pmatrix}.\n$$",
+      "id": "exact-minimum-and-attainment",
+      "lean_fragment": "IsLeast\n    {value : ℝ | ∃ M : Matrix (Fin 5) (Fin 5) ℝ,\n      M * M.transpose = 1 ∧\n        IsGreatest (Set.range (fun ij : Fin 5 × Fin 5 => |M ij.1 ij.2|)) value}\n    (6 / 11 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d48ca14d0eaf3edd3a13e9daca8805b947aa8fc8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement tests whether six elevenths is attained and is a lower bound for the largest absolute entry of every real orthogonal matrix of order five.",
+      "credit": "Jakob Steininger and Sergey Yurkevich proposed the value and gave the explicit candidate matrix in the third section of their first preprint.",
+      "motivation": "The paper connects the smallest achievable largest absolute entry of an orthogonal matrix to Hadamard matrices. It asks for the exact value in order five.",
+      "statement": "Is $u(5)=\\frac{6}{11}$? Steininger and Yurkevich conjecture this equality and give the following candidate minimizer.\n\n$$\nM_\\ast=\\frac{1}{11}\\begin{pmatrix}\n2 & -6 & 6 & 3 & 6\\\\\n6 & 2 & -6 & 6 & 3\\\\\n3 & 6 & 2 & -6 & 6\\\\\n6 & 3 & 6 & 2 & -6\\\\\n-6 & 6 & 3 & 6 & 2\n\\end{pmatrix}.\n$$",
+      "title": "The smallest possible largest absolute entry of a real orthogonal matrix of order five"
+    },
+    "zh": {
+      "contribution": "形式命题要求十一分之六可以取到，并且每个五阶实正交矩阵至少有一个元素的绝对值达到或超过该值。",
+      "credit": "Jakob Steininger 和 Sergey Yurkevich 在首版预印本第三节提出该猜想，并给出具体的候选极小矩阵。",
+      "motivation": "原文通过阿达马矩阵说明正交矩阵的最大元素绝对值所能达到的一般下界，并提出五阶情形的精确值问题。",
+      "statement": "是否有 $u(5)=\\frac{6}{11}$？Steininger 和 Yurkevich 猜想该等式成立，并给出如下候选极小矩阵。\n\n$$\nM_\\ast=\\frac{1}{11}\\begin{pmatrix}\n2 & -6 & 6 & 3 & 6\\\\\n6 & 2 & -6 & 6 & 3\\\\\n3 & 6 & 2 & -6 & 6\\\\\n6 & 3 & 6 & 2 & -6\\\\\n-6 & 6 & 3 & 6 & 2\n\\end{pmatrix}.\n$$",
+      "title": "五阶实正交矩阵中元素绝对值最大值的最小值"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001030-76A9-MinimumLargestEntryOfFiveByFiveOrthogonalMatrices",
+  "review_scope": {
+    "boundary_cases": "All twenty-five entries are tested, including diagonal entries and entries of either sign or zero. The least-value condition includes equality and covers both components of the orthogonal group.",
+    "correspondence": {
+      "conclusion": "Six elevenths is the minimum exactly when it is an achievable objective value and every achievable objective value is at least six elevenths.",
+      "correspondence": "The matrix predicate imposes orthogonality, the greatest member of the entry range is its objective value, and the least member of the resulting set expresses the proposed equality.",
+      "definitions": "The orthogonal group is the real square matrices with orthonormal rows. The objective is the largest absolute entry in a matrix from that group.",
+      "hypotheses": "The conjecture fixes matrix order five, real entries and orthogonality. Both determinant signs are included, and the two matrix indices vary independently.",
+      "reviewer": "site-review-qv9OKlk4VALvuPjDbVJ0AF7et_ZFKltkeRyNWqFrwDk",
+      "scope": "The target is the conjecture for order five in the third section. The order-six and order-seven equalities and the octahedral shadow inequality are distinct statements on the next page.",
+      "source_statement": "The Hadamard matrix paragraph on printed page seven of the first preprint proposes six elevenths as the order-five minimum and supplies an explicit candidate."
+    },
+    "dependencies": "The target uses Mathlib matrix multiplication, transposition, absolute value, set range and order predicates. The fixed result on octahedral projection scalars applies to a different source statement.",
+    "domains": "The matrices are real square matrices indexed by two copies of the five-element finite type. The candidate optimum and every attained value are real numbers.",
+    "nonvacuity": "The identity is feasible. The explicit paper matrix is also orthogonal and realizes six elevenths, so the proposed optimal value is in the range and the universal lower bound is a substantive condition.",
+    "preparer": "site-publication-d48ca14d0eaf3edd3a13e9daca8805b947aa8fc8",
+    "reviewer": "site-review-qv9OKlk4VALvuPjDbVJ0AF7et_ZFKltkeRyNWqFrwDk",
+    "source_sha256": "e228a3f1657c8ab556949547034ee6c4a1a8d2abc097c5128e0f29900a2f2968",
+    "target_digest": "074c01abd25de2d90d5527c8f7752460825e9d97c13366281f422a973df5477a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jakob Steininger",
+      "Sergey Yurkevich"
+    ],
+    "locator": "Section three, printed page seven, in the Hadamard matrix paragraph. The conjecture for matrices of order five follows the example for order three.",
+    "path": "README.md",
+    "prior_credit": "Jakob Steininger and Sergey Yurkevich posed this conjecture and gave the candidate minimizer.",
+    "revision": "d48ca14d0eaf3edd3a13e9daca8805b947aa8fc8",
+    "sha256": "e228a3f1657c8ab556949547034ee6c4a1a8d2abc097c5128e0f29900a2f2968"
+  },
+  "source_digest": "e228a3f1657c8ab556949547034ee6c4a1a8d2abc097c5128e0f29900a2f2968",
+  "sources": {
+    "README.md": {
+      "sha256": "e228a3f1657c8ab556949547034ee6c4a1a8d2abc097c5128e0f29900a2f2968"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  IsLeast\n    {value : ℝ | ∃ M : Matrix (Fin 5) (Fin 5) ℝ,\n      M * M.transpose = 1 ∧\n        IsGreatest (Set.range (fun ij : Fin 5 × Fin 5 => |M ij.1 ij.2|)) value}\n    (6 / 11 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "074c01abd25de2d90d5527c8f7752460825e9d97c13366281f422a973df5477a"
+  },
+  "target_id": "proposition"
+}

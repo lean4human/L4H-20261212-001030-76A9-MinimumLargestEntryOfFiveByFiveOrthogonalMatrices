@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Matrices of determinant one and minus one both satisfy the domain criterion. The matrix used for the optimization always has exactly five rows and five columns.",
+      "clause": "orthogonal-domain",
+      "conclusion": "The equation characterizes the full real orthogonal group of order five, providing exactly the feasible matrices for the source optimization.",
+      "definitions": "The product of the matrix with its transpose records every pairwise row inner product, and the square matrix unit is the identity matrix of order five.",
+      "dependencies": "The domain is expressed directly using Mathlib matrices and their transpose, multiplication and identity operations.",
+      "hypotheses": "The real coefficient type and the five row and column indices specialize the positive general dimension to the specific order requested by the authors.",
+      "nonvacuity": "The identity belongs to this group, and the paper candidate belongs as well because the row Gram matrix of its numerator is one hundred twenty-one times the identity.",
+      "quantifiers": "The value set ranges over all matrices of order five that satisfy the displayed equation, with no restrictions on which real entries may appear beyond orthogonality.",
+      "scope_and_credit": "The real orthogonal group is the domain used by Steininger and Yurkevich in the paragraph that introduces their conjecture for order five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal and off-diagonal entries count equally. Repeated maxima, negative entries before taking absolute values, and zero entries are included.",
+      "clause": "largest-entry",
+      "conclusion": "A real value satisfies the inner order predicate exactly when it equals the largest of the twenty-five entry magnitudes of the corresponding matrix.",
+      "definitions": "The function takes the absolute value of an individual matrix entry. Being greatest in its range means being a member and bounding every member above.",
+      "dependencies": "The inner predicate uses the ordinary real order, real absolute value and set range over a finite product type; no matrix operator norm is invoked.",
+      "hypotheses": "The index type has twenty-five elements, so this range is finite and nonempty for every matrix admitted by the orthogonality condition.",
+      "nonvacuity": "At least one entry always exists and supplies a value. For the identity the maximum is one, and for the source candidate it is six elevenths.",
+      "quantifiers": "The range is taken over every ordered row and column pair. Each row index and each column index can vary independently over five values.",
+      "scope_and_credit": "This is the entrywise maximum in the authors’ definition of their matrix objective on page seven, specialized to the conjectured order five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is weak in the lower-bound direction so equality is permitted. The target allows several minimizers, consistent with the paper giving one candidate.",
+      "clause": "exact-minimum-and-attainment",
+      "conclusion": "The target asserts the proposed exact minimum of six elevenths. Its universal inequality requires an entry of magnitude at least six elevenths in each feasible matrix.",
+      "definitions": "The outer set consists of the largest entry magnitudes of feasible matrices. Being least means membership in that set and a lower bound on all its members.",
+      "dependencies": "The outer Mathlib least-member predicate packages feasibility at the given value and the lower-bound claim. The paper matrix supplies a concrete witness without any external resolution lemma.",
+      "hypotheses": "Feasibility and the inner maximum are the only conditions used to form the value set. The displayed rational candidate is a feasible witness for the attainment clause.",
+      "nonvacuity": "The numerator of the displayed matrix has orthogonal rows of squared length one hundred twenty-one and maximum entry magnitude six. This realizes the proposed value once scaled.",
+      "quantifiers": "Leastness requires some orthogonal matrix to attain six elevenths and quantifies over the maximum entry magnitude of every real orthogonal matrix of order five.",
+      "scope_and_credit": "Steininger and Yurkevich proposed the equality and supplied the displayed matrix. Since it has the stated objective value, calling that matrix a minimizer is equivalent to the exact equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a7a7212c1716e9cc34463d78acb4ed99ee53bf9a8a14675475efb91968c7f57",
+  "repository": "lean4human/L4H-20261212-001030-76A9-MinimumLargestEntryOfFiveByFiveOrthogonalMatrices",
+  "reviewer_operation": "site-review-qv9OKlk4VALvuPjDbVJ0AF7et_ZFKltkeRyNWqFrwDk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper defines the objective over the full real orthogonal group and explicitly conjectures the order-five value. The frozen domain and entry range reproduce that definition. Leastness expresses both attainment and the universal lower bound. The displayed paper matrix has orthogonal rows after scaling and the claimed largest absolute entry, so its proposed minimizing status is equivalent to the frozen equality. The neighbouring order-six and order-seven conjectures and the projection scalar question have separate source passages and objectives.",
+  "source_digest": "e228a3f1657c8ab556949547034ee6c4a1a8d2abc097c5128e0f29900a2f2968",
+  "target_id": "proposition"
+}

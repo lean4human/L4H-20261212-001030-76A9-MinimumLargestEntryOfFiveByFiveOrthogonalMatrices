@@ -24,6 +24,30 @@
           "value": "确定在全体五阶实正交矩阵上，矩阵元素的最大绝对值最小能达到多少。"
         }
       },
+      "review": {
+        "boundary_cases": "All twenty-five entries are tested, including diagonal entries and entries of either sign or zero. The least-value condition includes equality and covers both components of the orthogonal group.",
+        "correspondence": {
+          "conclusion": "Six elevenths is the minimum exactly when it is an achievable objective value and every achievable objective value is at least six elevenths.",
+          "correspondence": "The matrix predicate imposes orthogonality, the greatest member of the entry range is its objective value, and the least member of the resulting set expresses the proposed equality.",
+          "definitions": "The orthogonal group is the real square matrices with orthonormal rows. The objective is the largest absolute entry in a matrix from that group.",
+          "hypotheses": "The conjecture fixes matrix order five, real entries and orthogonality. Both determinant signs are included, and the two matrix indices vary independently.",
+          "reviewer": "site-review-qv9OKlk4VALvuPjDbVJ0AF7et_ZFKltkeRyNWqFrwDk",
+          "scope": "The target is the conjecture for order five in the third section. The order-six and order-seven equalities and the octahedral shadow inequality are distinct statements on the next page.",
+          "source_statement": "The Hadamard matrix paragraph on printed page seven of the first preprint proposes six elevenths as the order-five minimum and supplies an explicit candidate."
+        },
+        "dependencies": "The target uses Mathlib matrix multiplication, transposition, absolute value, set range and order predicates. The fixed result on octahedral projection scalars applies to a different source statement.",
+        "domains": "The matrices are real square matrices indexed by two copies of the five-element finite type. The candidate optimum and every attained value are real numbers.",
+        "evidence": {
+          "audit_sha256": "baf9d157e2af9a8cbfb1ef9cce64ab48499aa1f7933b543cfd518ae3ed2598da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a7a7212c1716e9cc34463d78acb4ed99ee53bf9a8a14675475efb91968c7f57"
+        },
+        "nonvacuity": "The identity is feasible. The explicit paper matrix is also orthogonal and realizes six elevenths, so the proposed optimal value is in the range and the universal lower bound is a substantive condition.",
+        "preparer": "site-publication-d48ca14d0eaf3edd3a13e9daca8805b947aa8fc8",
+        "reviewer": "site-review-qv9OKlk4VALvuPjDbVJ0AF7et_ZFKltkeRyNWqFrwDk",
+        "source_sha256": "e228a3f1657c8ab556949547034ee6c4a1a8d2abc097c5128e0f29900a2f2968",
+        "target_digest": "074c01abd25de2d90d5527c8f7752460825e9d97c13366281f422a973df5477a"
+      },
       "source": {
         "authors": [
           "Jakob Steininger",
@@ -35,7 +59,7 @@
         "revision": "d48ca14d0eaf3edd3a13e9daca8805b947aa8fc8",
         "sha256": "e228a3f1657c8ab556949547034ee6c4a1a8d2abc097c5128e0f29900a2f2968"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "074c01abd25de2d90d5527c8f7752460825e9d97c13366281f422a973df5477a"
     }
   }
